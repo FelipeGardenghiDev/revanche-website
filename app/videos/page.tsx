@@ -53,8 +53,8 @@ export default function VideosPage() {
                 showVideoRecaps.length === 1
                   ? 'grid-cols-1 max-w-[340px]'
                   : showVideoRecaps.length === 2
-                    ? 'grid-cols-1 sm:grid-cols-2 max-w-2xl'
-                    : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl'
+                    ? 'grid-cols-1 sm:grid-cols-2 max-w-[340px] sm:max-w-2xl'
+                    : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-[340px] sm:max-w-2xl lg:max-w-5xl'
               }`}
             >
               {showVideoRecaps.map((video) => (
