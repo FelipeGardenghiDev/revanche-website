@@ -10,15 +10,36 @@ export interface Partner {
   image: string;
 }
 
-export interface EventGallery {
+export interface ShowPhoto {
+  src: string;
+  thumb: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export interface ShowPhotoAlbum {
   id: string;
   eventName: string;
   date: string;
+  isoDate: string;
   venue: string;
   city: string;
-  driveUrl: string;
-  coverImage?: string;
-  photographer?: string;
+  coverImage: string;
+  photoCount: number;
+  photos: ShowPhoto[];
+  youtubeShortId?: string;
+}
+
+export interface ShowVideoRecap {
+  id: string;
+  title: string;
+  date: string;
+  venue: string;
+  city: string;
+  youtubeId: string;
+  isShort?: boolean;
+  galleryId?: string;
 }
 
 export interface MerchItem {

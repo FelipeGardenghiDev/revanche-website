@@ -1,59 +1,45 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { Download, Camera, FolderOpen, Calendar, MapPin, ExternalLink } from 'lucide-react';
+import { Download, Camera } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/ui/Button';
 import { siteConfig } from '@/data/site-config';
 import { bandMembers } from '@/data/members';
-import { getEventGalleries } from '@/lib/galleries/galleries';
-import { EventGalleriesCarousel } from '@/components/fotos/EventGalleriesCarousel';
-
-export const revalidate = 300; // Revalidação a cada 5 minutos
+import showGalleriesData from '@/data/show-galleries.json';
+import { ShowPhotoGallery } from '@/components/fotos/ShowPhotoGallery';
+import type { ShowPhotoAlbum } from '@/types/site';
 
 export const metadata: Metadata = {
   title: 'Galeria de Fotos',
   description:
-    'Fotos oficiais da Banda Revanche, retratos dos integrantes e links diretos para pastas do Google Drive com coberturas de shows para os fãs.',
+    'Galeria oficial de fotos dos shows da Banda Revanche, retratos dos integrantes e pasta de imprensa em alta resolução.',
   alternates: {
     canonical: `${siteConfig.url}/fotos`,
   },
 };
 
-export default async function FotosPage() {
-  const galleries = await getEventGalleries();
+const showAlbums = showGalleriesData as ShowPhotoAlbum[];
 
+export default function FotosPage() {
   return (
     <div className="pt-28 pb-20 lg:pt-36 lg:pb-28">
       <Container size="lg">
         {/* Cabeçalho */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <span className="text-xs sm:text-sm font-black text-[#E5392B] uppercase tracking-widest">
             Galeria & Acervo
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#D9CDB5] uppercase tracking-wider">
-            FOTOS & COBERTURAS
+            FOTOS DOS SHOWS
           </h1>
           <p className="text-base sm:text-lg text-[#D9CDB5]/90 leading-relaxed font-medium">
-            Retratos individuais dos músicos e pastas completas no Google Drive de cada show para os fãs visualizarem e baixarem.
+            Reviva os melhores momentos das apresentações da Banda Revanche. Clique em qualquer foto para abrir em tela cheia ou baixar.
           </p>
         </div>
 
-        {/* Seção de Pastas do Google Drive em Formato Carrossel */}
-        <div className="mb-20 space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-black text-[#E5392B] uppercase tracking-widest flex items-center justify-center gap-1.5">
-              <FolderOpen className="w-4 h-4" />
-              <span>Para os Fãs & Fotógrafos</span>
-            </span>
-            <h2 className="text-lg sm:text-xl md:text-2xl font-black text-[#D9CDB5] uppercase tracking-wider">
-              Álbuns dos Shows no Google Drive
-            </h2>
-            <p className="text-xs sm:text-sm text-[#D9CDB5]/80">
-              Acesse as pastas na íntegra de cada apresentação e confira as coberturas fotográficas dos eventos.
-            </p>
-          </div>
-
-          <EventGalleriesCarousel galleries={galleries} />
+        {/* Galeria Interativa de Shows (.webp otimizado + Lightbox) */}
+        <div className="mb-24">
+          <ShowPhotoGallery albums={showAlbums} />
         </div>
 
         {/* Fotos Individuais dos Integrantes */}

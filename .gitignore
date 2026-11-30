@@ -13,3 +13,7 @@ out/
 
 # TypeScript
 *.tsbuildinfo
+
+# Mídias brutas locais (fotos originais e vídeos antes da otimização)
+media/
+_fotos_raw/

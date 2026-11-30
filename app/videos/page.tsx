@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
-import { Instagram, Video, Camera, Music2, ExternalLink } from 'lucide-react';
+import { Instagram, Video, Camera, Music2, ExternalLink, Film } from 'lucide-react';
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/ui/Button';
 import { siteConfig } from '@/data/site-config';
+import { showVideoRecaps } from '@/data/videos';
+import { YouTubeEmbedCard } from '@/components/videos/YouTubeEmbedCard';
 
 export const metadata: Metadata = {
   title: 'Vídeos & Audiovisual',
   description:
-    'Acompanhe os registros audiovisuais, reels de palco e bastidores nos canais oficiais da Banda Revanche.',
+    'Assista aos mini-clipes de shows da Banda Revanche direto no site e acompanhe reels de palco e bastidores nos canais oficiais.',
   alternates: {
     canonical: `${siteConfig.url}/videos`,
   },
@@ -18,17 +20,49 @@ export default function VideosPage() {
     <div className="pt-28 pb-20 lg:pt-36 lg:pb-28">
       <Container size="lg">
         {/* Cabeçalho */}
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
+        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
           <span className="text-xs sm:text-sm font-black text-[#E5392B] uppercase tracking-widest">
-            Audiovisual & Redes
+            Audiovisual & Shows
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#D9CDB5] uppercase tracking-wider">
             VÍDEOS & REGISTROS
           </h1>
           <p className="text-base sm:text-lg text-[#D9CDB5]/90 leading-relaxed font-medium">
-            Acompanhe os registros de shows, trechos ao vivo e bastidores diretamente nos canais oficiais da Banda Revanche.
+            Assista aos mini-clipes oficiais de cada show direto por aqui e acompanhe cortes e bastidores nas nossas redes.
           </p>
         </div>
+
+        {/* Mini-Clipes de Shows (YouTube Shorts Embed) */}
+        {showVideoRecaps.length > 0 && (
+          <div className="mb-20 space-y-8">
+            <div className="text-center max-w-2xl mx-auto space-y-2">
+              <span className="text-xs font-black text-[#E5392B] uppercase tracking-widest flex items-center justify-center gap-1.5">
+                <Film className="w-4 h-4" />
+                <span>YouTube Shorts • Ao Vivo</span>
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#D9CDB5] uppercase tracking-wider">
+                MINI-CLIPES DOS SHOWS
+              </h2>
+              <p className="text-xs sm:text-sm text-[#D9CDB5]/80">
+                Novos mini-clipes serão adicionados conforme os vídeos de cada show forem publicados no YouTube.
+              </p>
+            </div>
+
+            <div
+              className={`grid gap-6 sm:gap-8 mx-auto ${
+                showVideoRecaps.length === 1
+                  ? 'grid-cols-1 max-w-[340px]'
+                  : showVideoRecaps.length === 2
+                    ? 'grid-cols-1 sm:grid-cols-2 max-w-2xl'
+                    : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-5xl'
+              }`}
+            >
+              {showVideoRecaps.map((video) => (
+                <YouTubeEmbedCard key={video.id} video={video} />
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Canais Principais de Vídeo */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
