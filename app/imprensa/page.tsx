@@ -48,9 +48,9 @@ export default function ImprensaPage() {
             variant="primary"
             size="lg"
             isExternal
-            className="gap-2 shrink-0 font-bold"
+            className="w-full md:w-auto gap-2 shrink-0 font-bold"
           >
-            <Download className="w-5 h-5" />
+            <Download className="w-5 h-5 shrink-0" />
             <span>Acessar Google Drive</span>
           </Button>
         </div>

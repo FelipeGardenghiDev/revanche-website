@@ -34,7 +34,7 @@ export default function BandaPage() {
         </div>
 
         {/* Foto Oficial da Formação & Manifesto */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-20 p-8 sm:p-10 bg-[#000000]/70 border-2 border-[#AB2217] rounded-lg shadow-2xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center mb-20 p-5 sm:p-10 bg-[#000000]/70 border-2 border-[#AB2217] rounded-lg shadow-2xl">
           <div className="lg:col-span-6 relative aspect-[16/9] overflow-hidden rounded border-2 border-[#D9CDB5]">
             <Image
               src={bandaHistoriaImg}

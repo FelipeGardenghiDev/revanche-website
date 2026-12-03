@@ -19,9 +19,11 @@ export const PartnersSection: React.FC = () => {
 
         {/* Grade Discreta e Elegante de Parceiros */}
         <div
-          className={`grid grid-cols-1 ${
-            partners.length === 2 ? 'sm:grid-cols-2 max-w-2xl' : 'sm:grid-cols-3 max-w-3xl'
-          } gap-6 md:gap-8 mx-auto`}
+          className={`grid ${
+            partners.length === 2
+              ? 'grid-cols-2 max-w-2xl'
+              : 'grid-cols-1 sm:grid-cols-3 max-w-3xl'
+          } gap-4 sm:gap-6 md:gap-8 mx-auto`}
         >
           {partners.map((partner) => (
             <a
@@ -29,7 +31,7 @@ export const PartnersSection: React.FC = () => {
               href={partner.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col items-center text-center p-5 bg-[#000000]/60 hover:bg-[#000000]/90 rounded-lg border border-[#D9CDB5]/15 hover:border-[#AB2217] transition-all duration-300 shadow-lg focus-visible:outline-none"
+              className="group flex flex-col items-center text-center p-4 sm:p-5 bg-[#000000]/60 hover:bg-[#000000]/90 rounded-lg border border-[#D9CDB5]/15 hover:border-[#AB2217] transition-all duration-300 shadow-lg focus-visible:outline-none"
               aria-label={`Visitar perfil do parceiro ${partner.name} no Instagram`}
             >
               {/* Foto do Parceiro */}
@@ -44,12 +46,12 @@ export const PartnersSection: React.FC = () => {
               </div>
 
               {/* Nome do Parceiro */}
-              <h3 className="text-base font-bold text-[#D9CDB5] group-hover:text-[#AB2217] transition-colors mb-1">
+              <h3 className="text-sm sm:text-base font-bold text-[#D9CDB5] group-hover:text-[#AB2217] transition-colors mb-1">
                 {partner.name}
               </h3>
               <span className="text-xs font-bold text-[#D9CDB5]/70 group-hover:text-[#AB2217] transition-colors flex items-center gap-1">
                 <span>Instagram</span>
-                <ExternalLink className="w-3 h-3 text-[#AB2217]" />
+                <ExternalLink className="w-3 h-3 text-[#AB2217] shrink-0" />
               </span>
             </a>
           ))}

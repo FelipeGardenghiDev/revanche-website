@@ -61,7 +61,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ highlightShow }) => {
           {/* Próximo Show em Destaque */}
           {hasHighlight && (
             <div className="w-full max-w-2xl bg-[#000000]/90 border-2 border-[#AB2217] p-5 sm:p-6 rounded-lg shadow-[0_0_35px_rgba(171,34,23,0.35)] backdrop-blur-md space-y-4">
-              <div className="flex items-center justify-between border-b border-[#AB2217]/40 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#AB2217]/40 pb-3">
                 <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-black text-[#D9CDB5] uppercase tracking-wider">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#AB2217] animate-ping" />
                   Próximo Show
@@ -91,9 +91,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ highlightShow }) => {
                     variant="primary"
                     size="md"
                     isExternal
-                    className="gap-2 shrink-0 text-xs sm:text-sm font-black tracking-wider"
+                    className="w-full sm:w-auto gap-2 shrink-0 text-xs sm:text-sm font-black tracking-wider"
                   >
-                    <Ticket className="w-4 h-4" />
+                    <Ticket className="w-4 h-4 shrink-0" />
                     <span>{highlightShow.ingresso_texto || 'Ingressos'}</span>
                   </Button>
                 ) : (
@@ -101,9 +101,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ highlightShow }) => {
                     href="/agenda"
                     variant="secondary"
                     size="md"
-                    className="gap-2 shrink-0 text-xs sm:text-sm font-bold"
+                    className="w-full sm:w-auto gap-2 shrink-0 text-xs sm:text-sm font-bold"
                   >
-                    <Calendar className="w-4 h-4" />
+                    <Calendar className="w-4 h-4 shrink-0" />
                     <span>Ver Agenda</span>
                   </Button>
                 )}
@@ -135,7 +135,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ highlightShow }) => {
           </div>
 
           {/* Links para Canais Oficiais */}
-          <div className="flex items-center justify-center gap-6 sm:gap-8 pt-4 border-t border-[#D9CDB5]/15 text-xs sm:text-sm font-bold uppercase">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:gap-8 pt-4 border-t border-[#D9CDB5]/15 text-xs sm:text-sm font-bold uppercase">
             <a
               href={siteConfig.socials.instagram}
               target="_blank"

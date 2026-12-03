@@ -31,11 +31,11 @@ export const MemberCard: React.FC<MemberCardProps> = ({ member, priority = false
         </div>
 
         {/* Nome e Função */}
-        <div className="mt-4 space-y-1">
-          <h3 className="text-lg sm:text-xl font-black text-[#D9CDB5] group-hover:text-[#AB2217] transition-colors">
+        <div className="mt-3 sm:mt-4 space-y-1">
+          <h3 className="text-sm sm:text-lg md:text-xl font-black text-[#D9CDB5] group-hover:text-[#AB2217] transition-colors leading-tight">
             {member.name}
           </h3>
-          <p className="text-xs sm:text-sm font-bold text-[#D9CDB5]/80 uppercase tracking-wider">
+          <p className="text-[11px] sm:text-xs md:text-sm font-bold text-[#D9CDB5]/80 uppercase tracking-wider leading-snug">
             {member.role}
           </p>
         </div>

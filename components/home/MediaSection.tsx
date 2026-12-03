@@ -22,10 +22,10 @@ export const MediaSection: React.FC = () => {
 
         {/* Player Spotify com Container Estável (Zero CLS) */}
         <div className="max-w-4xl mx-auto bg-[#000000]/90 border-2 border-[#AB2217]/60 rounded-lg p-4 sm:p-6 shadow-[0_0_35px_rgba(0,0,0,0.9)] space-y-4">
-          <div className="flex items-center justify-between border-b border-[#D9CDB5]/10 pb-3">
-            <div className="flex items-center gap-2.5">
-              <Disc3 className="w-5 h-5 text-[#AB2217]" />
-              <h3 className="text-base sm:text-lg font-black text-[#D9CDB5] uppercase tracking-wide">
+          <div className="flex items-center justify-between gap-3 border-b border-[#D9CDB5]/10 pb-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <Disc3 className="w-5 h-5 text-[#AB2217] shrink-0" />
+              <h3 className="text-sm sm:text-lg font-black text-[#D9CDB5] uppercase tracking-wide leading-tight">
                 Playlist Oficial no Spotify
               </h3>
             </div>
@@ -33,10 +33,10 @@ export const MediaSection: React.FC = () => {
               href={siteConfig.socials.spotifyPlaylist}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs sm:text-sm font-bold text-[#D9CDB5] hover:text-[#AB2217] transition-colors flex items-center gap-1"
+              className="text-xs sm:text-sm font-bold text-[#D9CDB5] hover:text-[#AB2217] transition-colors flex items-center gap-1 shrink-0 whitespace-nowrap"
             >
               <span>Abrir App</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#AB2217]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#AB2217] shrink-0" />
             </a>
           </div>
 
@@ -54,18 +54,18 @@ export const MediaSection: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-10 text-center flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-10 text-center flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
           <Button
             href={siteConfig.socials.spotifyPlaylist}
             variant="primary"
             size="md"
             isExternal
-            className="gap-2 font-bold"
+            className="w-full sm:w-auto gap-2 font-bold"
           >
-            <Music2 className="w-4 h-4" />
+            <Music2 className="w-4 h-4 shrink-0" />
             <span>Seguir Playlist no Spotify</span>
           </Button>
-          <Button href="/musica" variant="outline" size="md" className="font-bold">
+          <Button href="/musica" variant="outline" size="md" className="w-full sm:w-auto font-bold">
             Ver Repertório do Show
           </Button>
         </div>

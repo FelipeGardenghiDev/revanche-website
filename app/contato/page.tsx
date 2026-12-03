@@ -74,7 +74,7 @@ export default function ContatoPage() {
               <p className="text-sm text-[#D9CDB5]/80">
                 Para envio de contratos formais, editais culturais e contato institucional.
               </p>
-              <div className="text-lg font-bold text-[#D9CDB5] break-all">
+              <div className="text-sm sm:text-base lg:text-lg font-bold text-[#D9CDB5] break-words">
                 {siteConfig.contact.email}
               </div>
             </div>

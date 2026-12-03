@@ -91,7 +91,7 @@ export default function VideosPage() {
               fullWidth
               className="gap-2 text-sm font-bold"
             >
-              <Instagram className="w-4 h-4" />
+              <Instagram className="w-4 h-4 shrink-0" />
               <span>Ver Vídeos no Instagram</span>
             </Button>
           </div>
@@ -121,7 +121,7 @@ export default function VideosPage() {
               fullWidth
               className="gap-2 text-sm font-bold"
             >
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-4 h-4 shrink-0" />
               <span>Acompanhar no TikTok</span>
             </Button>
           </div>

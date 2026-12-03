@@ -63,7 +63,7 @@ export const ContactSection: React.FC = () => {
               <p className="text-sm text-[#D9CDB5]/80">
                 Envio de propostas formais, editais culturais e comunicação institucional.
               </p>
-              <div className="text-lg font-bold text-[#D9CDB5] pt-1 break-all">
+              <div className="text-sm sm:text-base lg:text-lg font-bold text-[#D9CDB5] pt-1 break-words">
                 {siteConfig.contact.email}
               </div>
             </div>
@@ -85,9 +85,9 @@ export const ContactSection: React.FC = () => {
                 size="sm"
                 fullWidth
                 isExternal
-                className="gap-2 text-xs font-bold"
+                className="gap-1.5 text-[11px] sm:text-xs font-bold"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5 shrink-0" />
                 <span>Acessar Rider Técnico & Media Kit</span>
               </Button>
             </div>

@@ -141,7 +141,7 @@ export const Footer: React.FC = () => {
           <div>
             Desenvolvido por <strong className="text-[#D9CDB5]">FG SOFTWARE</strong> © {new Date().getFullYear()} REVANCHE. Conteúdo protegido. Código sob licença MIT.
           </div>
-          <div className="flex items-center gap-4 text-xs">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 sm:gap-4 text-xs">
             <Link href="/imprensa" className="hover:text-[#AB2217] transition-colors">
               Media Kit
             </Link>

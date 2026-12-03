@@ -26,7 +26,7 @@ export const BandSection: React.FC<BandSectionProps> = ({ showButton = true }) =
         </div>
 
         {/* Grid Editorial dos 4 Integrantes em Cores Reais */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-8 justify-items-center mb-12">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8 justify-items-center mb-12">
           {bandMembers.map((member, idx) => (
             <MemberCard key={member.slug} member={member} priority={idx < 2} />
           ))}
@@ -34,7 +34,7 @@ export const BandSection: React.FC<BandSectionProps> = ({ showButton = true }) =
 
         {showButton && (
           <div className="text-center">
-            <Button href="/banda" variant="outline" size="md" className="font-bold">
+            <Button href="/banda" variant="outline" size="md" className="w-full sm:w-auto font-bold">
               Conhecer a História & Biografias
             </Button>
           </div>

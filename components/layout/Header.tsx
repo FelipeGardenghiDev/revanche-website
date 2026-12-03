@@ -8,25 +8,13 @@ import { siteConfig } from '@/data/site-config';
 import { Container } from '@/components/layout/Container';
 import { Button } from '@/components/ui/Button';
 
-const desktopNavItems = [
+const navItems = [
   { label: 'A Banda', href: '/banda' },
   { label: 'Agenda', href: '/agenda' },
   { label: 'Música', href: '/musica' },
   { label: 'Galeria', href: '/fotos' },
   { label: 'Merch', href: '/merch' },
   { label: 'Produção', href: '/imprensa' },
-];
-
-const mobileNavItems = [
-  { label: 'Início', href: '/' },
-  { label: 'A Banda', href: '/banda' },
-  { label: 'Agenda de Shows', href: '/agenda' },
-  { label: 'Música & Repertório', href: '/musica' },
-  { label: 'Vídeos & Redes', href: '/videos' },
-  { label: 'Galeria & Coberturas', href: '/fotos' },
-  { label: 'Merch Oficial', href: '/merch' },
-  { label: 'Produção & Rider', href: '/imprensa' },
-  { label: 'Contato & Booking', href: '/contato' },
 ];
 
 export const Header: React.FC = () => {
@@ -167,7 +155,7 @@ export const Header: React.FC = () => {
               className="hidden lg:flex items-center space-x-8 xl:space-x-10"
               aria-label="Navegação Principal"
             >
-              {desktopNavItems.map((item) => {
+              {navItems.map((item) => {
                 const isActive = pathname === item.href;
                 return (
                   <Link
@@ -234,16 +222,16 @@ export const Header: React.FC = () => {
         }`}
         aria-hidden={!isOpen}
       >
-        <div className="flex flex-col h-full pt-20 pb-8 px-5 sm:px-8 max-w-lg mx-auto w-full overflow-y-auto overscroll-contain justify-between">
-          <nav className="flex flex-col space-y-1 pt-1" aria-label="Menu Mobile">
-            {mobileNavItems.map((item) => {
+        <div className="flex flex-col h-full pt-24 pb-8 px-5 sm:px-8 max-w-lg mx-auto w-full overflow-y-auto overscroll-contain justify-between">
+          <nav className="flex flex-col space-y-1 pt-2" aria-label="Menu Mobile">
+            {navItems.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsOpen(false)}
-                  className={`text-lg sm:text-xl font-black uppercase tracking-wider py-3.5 sm:py-4 px-3.5 border-b border-[#D9CDB5]/10 flex items-center justify-between transition-all rounded-lg ${
+                  className={`text-lg sm:text-xl font-black uppercase tracking-wider py-4 px-4 border-b border-[#D9CDB5]/10 flex items-center justify-between transition-all rounded-lg ${
                     isActive
                       ? 'text-[#AB2217] bg-[#AB2217]/15 pl-4 border-l-4 border-l-[#AB2217]'
                       : 'text-[#D9CDB5] hover:text-[#AB2217] hover:bg-white/[0.04] active:bg-white/[0.08]'
@@ -251,7 +239,7 @@ export const Header: React.FC = () => {
                 >
                   <span>{item.label}</span>
                   <ChevronRight
-                    className={`w-5 h-5 transition-transform ${
+                    className={`w-5 h-5 shrink-0 transition-transform ${
                       isActive ? 'text-[#AB2217] translate-x-1' : 'text-[#D9CDB5]/40'
                     }`}
                   />
@@ -260,7 +248,7 @@ export const Header: React.FC = () => {
             })}
           </nav>
 
-          <div className="pt-6 space-y-3 pb-4 border-t border-[#AB2217]/30 mt-6">
+          <div className="pt-6 pb-2 border-t border-[#AB2217]/30 mt-6">
             <Button
               href={siteConfig.contact.whatsappUrl}
               variant="primary"
@@ -269,22 +257,9 @@ export const Header: React.FC = () => {
               isExternal
               className="gap-2.5 text-sm sm:text-base font-black uppercase py-4 shadow-[0_0_25px_rgba(171,34,23,0.45)]"
             >
-              <PhoneCall className="w-5 h-5" />
-              <span>Contratar Banda Revanche</span>
+              <PhoneCall className="w-4 h-4 shrink-0" />
+              <span>Contratar</span>
             </Button>
-            <Button
-              href={siteConfig.mediaKitUrl}
-              variant="outline"
-              size="md"
-              fullWidth
-              isExternal
-              className="text-xs sm:text-sm font-bold uppercase py-3.5 border-[#D9CDB5]/30 hover:border-[#AB2217]"
-            >
-              Acessar Rider & Media Kit
-            </Button>
-            <div className="text-center pt-2 text-xs sm:text-sm text-[#D9CDB5]/70 font-semibold tracking-wider uppercase">
-              Ribeirão Preto e região / SP
-            </div>
           </div>
         </div>
       </div>

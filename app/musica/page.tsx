@@ -67,7 +67,7 @@ export default function MusicaPage() {
       <Container size="lg">
         {/* Cabeçalho */}
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <span className="text-xs sm:text-sm font-black text-[#AB2217] uppercase tracking-widest">
+          <span className="text-xs sm:text-sm font-black text-[#E5392B] uppercase tracking-widest">
             Repertório do Show
           </span>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#D9CDB5] uppercase tracking-wider">
@@ -80,10 +80,10 @@ export default function MusicaPage() {
 
         {/* Player Spotify Embed */}
         <div className="mb-16 max-w-4xl mx-auto bg-[#000000]/90 border-2 border-[#AB2217] rounded-lg p-4 sm:p-6 shadow-2xl space-y-4">
-          <div className="flex items-center justify-between border-b border-[#D9CDB5]/10 pb-3">
-            <div className="flex items-center gap-2.5">
-              <Disc3 className="w-5 h-5 text-[#AB2217]" />
-              <h2 className="text-lg sm:text-xl font-black text-[#D9CDB5] uppercase">
+          <div className="flex items-center justify-between gap-3 border-b border-[#D9CDB5]/10 pb-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <Disc3 className="w-5 h-5 text-[#AB2217] shrink-0" />
+              <h2 className="text-sm sm:text-xl font-black text-[#D9CDB5] uppercase leading-tight">
                 Playlist Oficial no Spotify
               </h2>
             </div>
@@ -91,10 +91,10 @@ export default function MusicaPage() {
               href={siteConfig.socials.spotifyPlaylist}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs sm:text-sm font-bold text-[#D9CDB5] hover:text-[#AB2217] transition-colors flex items-center gap-1"
+              className="text-xs sm:text-sm font-bold text-[#D9CDB5] hover:text-[#AB2217] transition-colors flex items-center gap-1 shrink-0 whitespace-nowrap"
             >
               <span>Abrir no App</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#AB2217]" />
+              <ExternalLink className="w-3.5 h-3.5 text-[#AB2217] shrink-0" />
             </a>
           </div>
 
@@ -129,9 +129,9 @@ export default function MusicaPage() {
               {fresnoHighlights.map((song, i) => (
                 <li
                   key={i}
-                  className="text-sm sm:text-base font-semibold text-[#D9CDB5] flex items-center gap-2"
+                  className="text-sm sm:text-base font-semibold text-[#D9CDB5] flex items-start gap-2"
                 >
-                  <span className="text-xs text-[#AB2217] font-black">›</span>
+                  <span className="text-xs text-[#AB2217] font-black mt-0.5 shrink-0">›</span>
                   <span>{song}</span>
                 </li>
               ))}
@@ -153,9 +153,9 @@ export default function MusicaPage() {
               {emoClassics.map((song, i) => (
                 <li
                   key={i}
-                  className="text-sm sm:text-base font-semibold text-[#D9CDB5] flex items-center gap-2"
+                  className="text-sm sm:text-base font-semibold text-[#D9CDB5] flex items-start gap-2"
                 >
-                  <span className="text-xs text-[#AB2217] font-black">›</span>
+                  <span className="text-xs text-[#AB2217] font-black mt-0.5 shrink-0">›</span>
                   <span>{song}</span>
                 </li>
               ))}
@@ -165,7 +165,7 @@ export default function MusicaPage() {
 
         {/* CTA Contato */}
         <div className="text-center">
-          <Button href="/contato" variant="primary" size="lg" className="font-bold">
+          <Button href="/contato" variant="primary" size="lg" className="w-full sm:w-auto font-bold">
             Contratar Banda Revanche
           </Button>
         </div>

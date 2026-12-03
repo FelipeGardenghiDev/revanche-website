@@ -51,7 +51,7 @@ export default async function AgendaPage() {
         )}
 
         {/* Box de Contratação */}
-        <div className="p-8 sm:p-12 bg-[#000000]/90 border-2 border-[#AB2217] rounded-lg text-center max-w-3xl mx-auto space-y-6 shadow-2xl">
+        <div className="p-6 sm:p-12 bg-[#000000]/90 border-2 border-[#AB2217] rounded-lg text-center max-w-3xl mx-auto space-y-6 shadow-2xl">
           <h2 className="text-2xl sm:text-3xl font-black text-[#D9CDB5] uppercase">
             Leve a Revanche para a sua cidade
           </h2>
@@ -64,7 +64,7 @@ export default async function AgendaPage() {
               variant="primary"
               size="lg"
               isExternal
-              className="font-bold"
+              className="w-full sm:w-auto font-bold"
             >
               Falar com a Produção
             </Button>

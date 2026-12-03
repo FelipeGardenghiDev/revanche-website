@@ -29,12 +29,12 @@ export const MerchSection: React.FC = () => {
         </div>
 
         {/* Aviso de Implantação */}
-        <div className="mb-14 p-6 sm:p-8 bg-[#000000]/90 border-2 border-[#AB2217]/60 rounded-lg max-w-4xl mx-auto shadow-2xl flex flex-col sm:flex-row items-start sm:items-center gap-5">
+        <div className="mb-14 p-5 sm:p-8 bg-[#000000]/90 border-2 border-[#AB2217]/60 rounded-lg max-w-4xl mx-auto shadow-2xl flex flex-col sm:flex-row items-center gap-4 sm:gap-5 text-center sm:text-left">
           <div className="w-12 h-12 rounded-full bg-[#AB2217]/20 border border-[#AB2217] flex items-center justify-center text-[#AB2217] shrink-0">
             <ShoppingBag className="w-6 h-6" />
           </div>
-          <div className="space-y-1.5 flex-1 text-left">
-            <h3 className="text-lg font-black text-[#D9CDB5] uppercase">
+          <div className="space-y-1.5 flex-1">
+            <h3 className="text-base sm:text-lg font-black text-[#D9CDB5] uppercase">
               Loja Oficial em Fase de Produção
             </h3>
             <p className="text-sm text-[#D9CDB5]/85 leading-relaxed">
@@ -102,11 +102,11 @@ export const MerchSection: React.FC = () => {
           <Button
             href={whatsappMerchUrl}
             variant="outline"
-            size="lg"
+            size="md"
             isExternal
-            className="font-bold gap-2"
+            className="w-full sm:w-auto font-bold gap-2"
           >
-            <MessageCircle className="w-4 h-4 text-[#AB2217]" />
+            <MessageCircle className="w-4 h-4 text-[#AB2217] shrink-0" />
             <span>Falar com a Produção sobre Merch</span>
           </Button>
         </div>
