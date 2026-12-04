@@ -30,6 +30,7 @@ const fresnoHighlights = [
   'Quebre As Correntes',
   'Redenção',
   'Revanche',
+  'Sóbria',
   'Uma Música',
 ];
 
@@ -38,7 +39,7 @@ const emoClassics = [
   'Bad Omens — The Death of Peace of Mind',
   'Blink-182 — All The Small Things',
   'Bring Me The Horizon — Drown',
-  'CPM 22 — Apostas e Certezas',
+  'CPM 22 — Sonhos e Planos',
   'Fall Out Boy — Dance, Dance',
   'Fall Out Boy — Sugar, We’re Goin Down',
   'Fall Out Boy — Thnks Fr Th Mmrs',
@@ -50,9 +51,9 @@ const emoClassics = [
   'Green Day — Holiday',
   'Green Day — Wake Me Up When September Ends',
   'Hateen — 1997',
-  'Hevo84 — Passos Escuros',
   'Linkin Park — Given Up',
   'Linkin Park — In The End',
+  'Linkin Park — One Step Closer',
   'My Chemical Romance — Helena',
   'My Chemical Romance — I Don’t Love You',
   'My Chemical Romance — I’m Not Okay (I Promise)',
